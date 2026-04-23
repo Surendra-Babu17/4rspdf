@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Changing PDF</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+    body{
+      background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      width:90%;
+      max-width:380px;
+      text-align:center;
+      background: rgba(255,255,255,0.1);
+      padding:20px;
+      border-radius:15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .qr-box{
+      background:white;
+      padding:10px;
+      border-radius:10px;
+      display:inline-block;
+    }
+
+    .qr-box img{
+      width:200px;
+    }
+
+    .btn{
+      width:100%;
+      padding:12px;
+      margin-top:12px;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .download-btn{
+      background:#00ffcc;
+      color:black;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin-top:12px;
+      border-radius:8px;
+      border:none;
+    }
+
+    #message{
+      margin-top:10px;
+    }
+
+    @media(max-width:480px){
+      .qr-box img{width:170px;}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Life Changing PDF</h2>
+
+  <div class="qr-box">
+    <img src="scanner.jpeg">
+  </div>
+
+  <a href="scanner.jpeg" download>
+    <button class="btn download-btn">Scanner Download</button>
+  </a>
+
+  <p style="margin-top:10px;">
+    స్కానర్ డౌన్లోడ్ చేసి ₹4 pay చేయండి  
+    
+  </p>
+
+  <input type="file" id="fileInput">
+
+  <button class="btn" onclick="checkPayment()" style="background:black;color:white;">
+    Submit
+  </button>
+
+  <p id="message"></p>
+
+</div>
+
+<script>
+function checkPayment(){
+  let file = document.getElementById("fileInput").files.length;
+
+  if(file === 0){
+    document.getElementById("message").innerText = "❌ You are not paid";
+    document.getElementById("message").style.color = "red";
+  } else {
+    document.getElementById("message").innerText = "✅ Payment Received. Redirecting...";
+    document.getElementById("message").style.color = "lightgreen";
+
+    setTimeout(()=>{
+      window.location.href = "unlock.html";
+    },2000);
+  }
+}
+</script>
+
+</body>
+</html>
